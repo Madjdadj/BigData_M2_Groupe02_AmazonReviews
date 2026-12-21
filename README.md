@@ -642,5 +642,11 @@ Les neuf tâches ont couvert le chargement, le nettoyage, le filtrage, les agré
 Les résultats montrent une satisfaction globalement élevée dans l'échantillon étudié, tout en révélant certains produits présentant des signes d'insatisfaction et des dégradations sur plusieurs périodes.
 
 L'analyse du volume d'avis et des votes utiles souligne l'importance du contexte avant d'interpréter les indicateurs.
+## Visualisations
 
+### Graphique 1 — Évolution mensuelle des avis
+![Évolution des avis](output/figures/g1.png)
+
+### Graphique 2 — Taux d'avis négatifs
+![Taux d'avis négatifs](output/figures/g2.png)
 Ce travail constitue une démarche d'aide à la décision pour surveiller la satisfaction client et identifier les produits nécessitant une investigation complémentaire.
