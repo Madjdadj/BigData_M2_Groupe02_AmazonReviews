@@ -7,7 +7,7 @@
 
 | Information | Description |
 |---|---|
-| Groupe | G3 |DJOUAHRA MADJDA , BACHIR HAFSA LINA, NECHAF NOSSIEBA , DEJJAZ ARWA 
+| Groupe | G3,DJOUAHRA MADJDA , BACHIR HAFSA LINA, NECHAF NOSSIEBA , DEJJAZ ARWA | 
 | Sujet | Amazon Reviews |
 | Domaine | Customer Satisfaction Intelligence |
 | Catégorie étudiée | Electronics |
