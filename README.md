@@ -6,7 +6,7 @@
 
 | Information | Description |
 |---|---|
-| Groupe | G3 |
+| Groupe | G2 |
 | Sujet | Amazon Reviews |
 | Domaine | Customer Satisfaction Intelligence |
 | Catégorie étudiée | Electronics |
