@@ -1,0 +1,23 @@
+TASK 3 — Agrégations multidimensionnelles
+=========================================
+
+Nombre total d'avis     : 99 988
+Note moyenne            : 4.26
+Médiane                 : 5.0
+Taux positifs (>=4)     : 80.56 %
+Taux négatifs (<=2)     : 12.31 %
+Taux neutres (==3)      : 7.13 %
+
+Top produits (>= 20 avis, 100 % positifs) :
+  B07PDHSLM6  33 avis  100.00 %
+  B07W36WN5X  31 avis  100.00 %
+  B09TWVB2TH  25 avis  100.00 %
+  B09Z3BM734  25 avis  100.00 %
+  B074CPK9SB  24 avis  100.00 %
+
+Produits aux taux négatifs les plus élevés :
+  B0BM2YG2K7  29 avis  44.83 %
+  B0BZJZKYST  25 avis  44.00 %
+  B09G3MBH6V  28 avis  35.71 %
+  B0C1J4XGB1  21 avis  33.33 %
+  B08F6GPRH6  53 avis  32.08 %
