@@ -559,7 +559,7 @@ Le volume d'avis doit être pris en compte avant toute décision, car les indica
 # 7. Organisation du dépôt GitHub
 
 ```text
-BigData_M2_Groupe03_AmazonReviews/
+BigData_M2_Groupe02_AmazonReviews/
 │
 ├── README.md
 ├── .gitignore
