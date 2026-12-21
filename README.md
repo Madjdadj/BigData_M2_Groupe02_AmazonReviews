@@ -1,4 +1,4 @@
-# Amazon Reviews Analytics — Groupe 3
+# Amazon Reviews Analytics — Groupe 2
 
 ## Projet Big Data avec PySpark
 
