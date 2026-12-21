@@ -582,10 +582,10 @@ Les fichiers de données brutes et préparées ne sont pas déposés sur GitHub.
 
 | Membre | Responsabilités | Commits | Contribution précise |
 |---|---|---:|---|
-| DJOUAHRA Madjda | Tasks 1–3 : chargement, qualité, filtrage et agrégations | … | Chargement et nettoyage des données, export Parquet, filtres et agrégations |
-| NECHAF Nosseiba | Tasks 6–7 : visualisations et fonctions de fenêtre | … | Graphiques mensuels, classements, variation avec `lag()` et moyenne mobile |
-| BACHIR Hafsa Lina | Tasks 4–5 : jointures et Spark SQL | … | Jointures avec les métadonnées, requêtes SQL et comparaison avec DataFrame |
-| DEJJAZ Arwa | Tasks 8–9 : performances et analyse spécialisée | … | Tests de performance et analyse de la satisfaction client |
+| DJOUAHRA Madjda | Tasks 1–3 : chargement, qualité, filtrage et agrégations | 12| Chargement et nettoyage des données, export Parquet, filtres et agrégations |
+| NECHAF Nosseiba | Tasks 6–7 : visualisations et fonctions de fenêtre |12| Graphiques mensuels, classements, variation avec `lag()` et moyenne mobile |
+| BACHIR Hafsa Lina | Tasks 4–5 : jointures et Spark SQL | 2| Jointures avec les métadonnées, requêtes SQL et comparaison avec DataFrame |
+| DEJJAZ Arwa | Tasks 8–9 : performances et analyse spécialisée | 2| Tests de performance et analyse de la satisfaction client |
 
 # 9. Installation et exécution
 
