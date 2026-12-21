@@ -2,7 +2,7 @@
 
 ## Projet Big Data avec PySpark
 
-**Master 2 Informatique — Année universitaire 2026–2027**
+**Master 2 Informatique ISIL  — Année universitaire 2026–2027**
 
 | Information | Description |
 |---|---|
@@ -18,7 +18,7 @@
 | N° | Nom et prénom |
 |---|---|
 | 1 | DJOUAHRA Madjda |
-| 2 | NECHAF Nossieba |
+| 2 | NECHAF Nosseiba |
 | 3 | BACHIR Hafsa Lina |
 | 4 | DEJJAZ Arwa |
 
@@ -59,9 +59,9 @@ Les données sont au format JSONL et contiennent notamment les identifiants des 
 | Indicateur | Résultat |
 |---|---:|
 | Catégorie | Electronics |
-| Date de téléchargement | [À REMPLIR] |
-| Taille de `Electronics_sample.jsonl` (partie utilisée) | [À REMPLIR] Mo |
-| Taille de `meta_Electronics_sample.jsonl` (partie utilisée) | [À REMPLIR] Mo |
+| Date de téléchargement | 21/12/2026 |
+| Taille de `Electronics_sample.jsonl` (partie utilisée) | 67,2 Mo |
+| Taille de `meta_Electronics_sample.jsonl` (partie utilisée) | 270,3 Mo |
 | Avis téléchargés initialement | 100 000 |
 | Avis après nettoyage | 99 988 |
 | Doublons supprimés | 12 |
@@ -71,9 +71,10 @@ Les données sont au format JSONL et contiennent notamment les identifiants des 
 | Dernière date d'avis | 2023-03-18 |
 
 Un échantillon de 100 000 avis a été extrait afin de disposer d'un périmètre adapté aux ressources de Google Colab et de réaliser les expérimentations de traitement distribué.
+
 Cet échantillon correspond aux 100 000 premiers avis du fichier source. Il n'est pas tiré au hasard et peut donc ne pas être représentatif de l'ensemble de la catégorie.
 
-Les métadonnées ont été récupérées en parcourant le fichier source et en conservant les produits correspondant aux identifiants présents dans l'échantillon d'avis.
+Les métadonnées ont été récupérées en parcourant le fichier source (environ 1,6 million de lignes parcourues) et en conservant les produits correspondant aux identifiants présents dans l'échantillon d'avis.
 
 # 3. Environnement technique
 
@@ -90,12 +91,12 @@ L'environnement relevé dans le notebook est le suivant :
 | PyArrow | 23.0.1 |
 | Système | Linux |
 | Processeurs disponibles | 2 |
-| RAM | [À REMPLIR] Go |
+| RAM | 12 Go |
 | Environnement | Google Colab |
 
 # 4. Résumé exécutif
 
-L'étude porte sur 99 988 avis clients de la catégorie Electronics, après suppression de 12 doublons exacts. La note moyenne globale est de 4,26/5 et la médiane est de 5. Les avis positifs représentent 80,56 % des observations, contre 12,31 % d'avis négatifs et 7,13 % d'avis neutres. Les données ont été enrichies avec 59 429 métadonnées produits, sans perte d'avis lors de la jointure INNER. Les analyses temporelles et les fonctions de fenêtre ont permis d'étudier les variations de satisfaction et de classer les produits. L'analyse spécialisée a identifié 68 périodes de dégradation selon les critères définis et cinq produits présentant au moins deux transitions annuelles consécutives de dégradation. Enfin, les expériences de performance ont permis de comparer plusieurs configurations et de mettre en évidence l'intérêt du format Parquet dans l'environnement utilisé.
+L'étude porte sur 99 988 avis clients de la catégorie Electronics, après suppression de 12 doublons exacts. La note moyenne globale est de 4,26/5 et la médiane est de 5. Les avis positifs représentent 80,56 % des observations, contre 12,31 % d'avis négatifs et 7,13 % d'avis neutres. Les données ont été enrichies avec 59 429 métadonnées produits, sans perte d'avis lors de la jointure INNER. Les analyses temporelles et les fonctions de fenêtre ont permis d'étudier les variations de satisfaction et de classer les produits. L'analyse spécialisée a identifié 68 périodes de dégradation selon les critères définis et cinq produits présentant au moins deux transitions annuelles consécutives de dégradation. Enfin, les expériences de performance ont mis en évidence l'intérêt du format Parquet, de la mise en cache et du Broadcast Join dans l'environnement utilisé.
 
 ---
 
@@ -127,14 +128,14 @@ Les opérations réalisées :
 | Doublons exacts | 12 |
 | Lignes après nettoyage | 99 988 |
 | Titres vides | 0 |
-| Commentaires vides | 21 |
+| Commentaires vides ou ne contenant que des espaces | 21 |
 | Notes hors intervalle [1,5] | 0 |
 | Valeurs incohérentes contrôlées | 0 |
 | Identifiants manquants contrôlés | 0 |
 
 Les 12 doublons exacts ont été supprimés avec `dropDuplicates()`.
 
-Les 21 commentaires vides ont été conservés, car les notes associées restent exploitables pour l'analyse de satisfaction.
+Les 21 commentaires vides (après suppression des espaces) ont été conservés, car les notes associées restent exploitables pour l'analyse de satisfaction.
 
 La période couverte par les avis s'étend du 7 octobre 2000 au 18 mars 2023.
 
@@ -160,7 +161,7 @@ Plusieurs filtres ont été appliqués pour répondre à des questions métier :
 | Avis avec au moins 10 votes utiles | 2 585 |
 | Avis entre 2020 et 2023 | 42 930 |
 | Produits distincts | 59 429 |
-| Avis incomplets | 21 |
+| Avis incomplets (texte vide après suppression des espaces) | 21 |
 
 ### Produits les plus commentés
 
@@ -172,7 +173,7 @@ Plusieurs filtres ont été appliqués pour répondre à des questions métier :
 | B010BWYDYA | 214 |
 | B07H65KP63 | 203 |
 
-Le produit B075X8471B est le plus commenté dans l'échantillon, avec 326 avis.
+Le produit B075X8471B est le plus commenté dans l'échantillon, avec 326 avis. À l'inverse, de nombreux produits n'ont reçu qu'un seul avis.
 
 **Conclusion :** les filtres permettent d'isoler différents groupes d'avis et d'identifier les produits qui concentrent le plus de commentaires.
 
@@ -201,17 +202,19 @@ Les catégories sont définies ainsi :
 
 Les pourcentages sont calculés en divisant le nombre d'avis de chaque catégorie par le nombre total d'avis du groupe concerné.
 
-### Produits les mieux évalués
+### Produits les plus appréciés
 
-Seuil minimal : 20 avis par produit.
+Seuil minimal : 20 avis par produit. Tri par pourcentage d'avis positifs, puis par nombre d'avis.
 
-| Produit | Nombre d'avis | Note moyenne |
+| Produit | Nombre d'avis | % positifs |
 |---|---:|---:|
-| B09Z3BM734 | 25 | 4,96 |
-| B0BHZ1GDVT | 28 | 4,93 |
-| B0B6QHB66K | 23 | 4,91 |
-| B006GWO5WK | 43 | 4,84 |
-| B0792K2BK6 | 31 | 4,84 |
+| B07PDHSLM6 | 33 | 100,00 % |
+| B07W36WN5X | 31 | 100,00 % |
+| B09TWVB2TH | 25 | 100,00 % |
+| B09Z3BM734 | 25 | 100,00 % |
+| B074CPK9SB | 24 | 100,00 % |
+
+Le classement par note moyenne est présenté dans la Task 5 (requête 1) et la Task 7.
 
 ### Produits présentant les taux négatifs les plus élevés
 
@@ -262,13 +265,21 @@ Une vue temporaire nommée `amazon_reviews` a été créée à partir du DataFra
 
 Cette requête utilise `GROUP BY`, `HAVING`, `ORDER BY` et `LIMIT` pour identifier les produits ayant au moins 20 avis et les meilleures notes moyennes.
 
+| Produit | Nombre d'avis | Note moyenne |
+|---|---:|---:|
+| B09Z3BM734 | 25 | 4,96 |
+| B0BHZ1GDVT | 28 | 4,93 |
+| B0B6QHB66K | 23 | 4,91 |
+| B006GWO5WK | 43 | 4,84 |
+| B0792K2BK6 | 31 | 4,84 |
+
 ### Requête 2 — Produits présentant les taux négatifs les plus élevés
 
-Cette requête calcule le pourcentage d'avis négatifs par produit, en retenant les produits ayant au moins 20 avis.
+Cette requête calcule le pourcentage d'avis négatifs par produit, en retenant les produits ayant au moins 20 avis. Les résultats sont identiques à ceux du tableau de la Task 3 (B0BM2YG2K7 : 44,83 %, B0BZJZKYST : 44,00 %, etc.).
 
 ### Requête 3 — Analyse par catégorie
 
-Cette requête calcule le nombre d'avis, la note moyenne et les taux positifs et négatifs par catégorie.
+Cette requête calcule le nombre d'avis, la note moyenne et les taux positifs et négatifs par catégorie principale (`main_category`). Les catégories les plus représentées sont « All Electronics » (28 780 avis, note moyenne 4,26) et « Computers » (25 564 avis, note moyenne 4,26). Les catégories avec très peu d'avis (1 ou 2) affichent des notes extrêmes peu interprétables. De plus, 1 544 avis ont une catégorie principale manquante (`NULL`).
 
 ### Requête 4 — CTE et sous-requête
 
@@ -290,7 +301,22 @@ ORDER BY avg_rating DESC
 LIMIT 10
 ```
 
-**Résultat :** [À REMPLIR avec la sortie du notebook]
+**Résultat :**
+
+| Produit | Nombre d'avis | Note moyenne |
+|---|---:|---:|
+| B09Z3BM734 | 25 | 4,96 |
+| B0BHZ1GDVT | 28 | 4,93 |
+| B0B6QHB66K | 23 | 4,91 |
+| B006GWO5WK | 43 | 4,84 |
+| B0792K2BK6 | 31 | 4,84 |
+| B007T356BO | 36 | 4,83 |
+| B08DLSLCF3 | 38 | 4,82 |
+| B07PDHSLM6 | 33 | 4,82 |
+| B09TWVB2TH | 25 | 4,80 |
+| B074CPK9SB | 24 | 4,79 |
+
+Les dix premiers produits sont identiques à ceux de la requête 1, ce qui est cohérent : les produits les mieux notés dépassent largement la moyenne des produits retenus.
 
 ### Vérification SQL / DataFrame
 
@@ -314,7 +340,7 @@ Les avis ont été regroupés par mois à partir de la colonne `review_date`. Le
 
 ![Évolution des avis](output/figures/g1.png)
 
-***Interprétation :** le volume d'avis reste très faible (moins de 50 avis par mois) jusqu'en 2010, puis augmente fortement à partir de 2012 pour dépasser 1 000 avis par mois à partir de 2019. Le pic mensuel est observé vers début 2020 (environ 1 750 avis). Le nombre d'avis baisse ensuite par moments, puis remonte, et le dernier point (mars 2023) est nettement plus bas, car le mois est incomplet (les données s'arrêtent le 18 mars 2023). La note moyenne est très instable avant 2010, avec des valeurs allant d'environ 2,3 à 5, car elle est calculée sur très peu d'avis. Elle se stabilise ensuite autour de 4,2 à 4,5 à mesure que le volume augmente.
+**Interprétation :** le volume d'avis reste très faible (moins de 50 avis par mois) jusqu'en 2010, puis augmente fortement à partir de 2012 pour dépasser 1 000 avis par mois à partir de 2019. Le pic mensuel est observé vers début 2020 (environ 1 750 avis). Le nombre d'avis baisse ensuite par moments, puis remonte, et le dernier point (mars 2023) est nettement plus bas, car le mois est incomplet (les données s'arrêtent le 18 mars 2023). La note moyenne est très instable avant 2010, avec des valeurs allant d'environ 2,3 à 5, car elle est calculée sur très peu d'avis. Elle se stabilise ensuite autour de 4,2 à 4,5 à mesure que le volume augmente.
 
 ### Graphique 2 — Évolution mensuelle du taux d'avis négatifs
 
@@ -322,7 +348,7 @@ Les avis ont été regroupés par mois à partir de la colonne `review_date`. Le
 
 Ce graphique conserve uniquement les mois ayant au moins 20 avis afin de limiter l'interprétation de taux calculés sur de très faibles volumes.
 
- **Interprétation :** avant 2012, le taux d'avis négatifs varie fortement d'un mois à l'autre (de moins de 5 % à environ 28 %), car les mois retenus comptent encore peu d'avis. À partir de 2012, il se stabilise entre 9 % et 16 % environ, autour de 12 %, ce qui est proche du taux global de 12,31 %. On observe une légère hausse entre 2020 et 2022 (autour de 12 % à 15 %), sans rupture marquée. Aucune dégradation brutale de la satisfaction globale n'apparaît au niveau mensuel : les dégradations repérées en Task 9 concernent des produits précis, pas l'ensemble de l'échantillon.
+**Interprétation :** avant 2012, le taux d'avis négatifs varie fortement d'un mois à l'autre (de moins de 5 % à environ 28 %), car les mois retenus comptent encore peu d'avis. À partir de 2012, il se stabilise entre 9 % et 16 % environ, autour de 12 %, ce qui est proche du taux global de 12,31 %. On observe une légère hausse entre 2020 et 2022 (autour de 12 % à 15 %), sans rupture marquée. Aucune dégradation brutale de la satisfaction globale n'apparaît au niveau mensuel : les dégradations repérées en Task 9 concernent des produits précis, pas l'ensemble de l'échantillon.
 
 Les graphiques sont générés avec Matplotlib.
 
@@ -366,7 +392,7 @@ Les produits sont classés par `main_category`, en conservant ceux qui possèden
 
 ## Task 8 — Étude expérimentale des performances
 
-Les expériences ont été réalisées dans Google Colab avec PySpark 4.2.1, sur le même échantillon nettoyé de 99 988 avis. Machine : 2 processeurs, [À REMPLIR] Go de RAM, Java 21.0.13.1, Python 3.13.18.
+Les expériences ont été réalisées dans Google Colab avec PySpark 4.2.1, sur le même échantillon nettoyé de 99 988 avis. Machine : 2 processeurs, 12 Go de RAM, Java 21.0.13.1, Python 3.13.18.
 
 ### 8.1 Comparaison JSON et Parquet
 
@@ -422,22 +448,22 @@ Une première comparaison, avec les réglages par défaut, a donné :
 | Jointure classique | 99 988 | 4,54 s |
 | Broadcast Join | 99 988 | 4,91 s |
 
-L'inspection des plans physiques a montré que Spark utilisait `BroadcastHashJoin` dans les deux cas : cette première mesure ne compare donc pas réellement une jointure classique à une jointure Broadcast.
+L'inspection des plans physiques a montré que Spark utilisait `BroadcastHashJoin` dans les deux cas : cette première mesure ne comparait donc pas réellement une jointure classique à une jointure Broadcast.
 
-Nouvelle mesure avec `spark.sql.autoBroadcastJoinThreshold = -1` pour la jointure classique (plan attendu : `SortMergeJoin`) et `broadcast()` explicite pour l'autre :
+Nouvelle mesure : pour la jointure classique, le broadcast automatique est désactivé (`spark.sql.autoBroadcastJoinThreshold = -1`) et l'exécution adaptative (AQE) aussi ; pour l'autre, `broadcast()` est appliqué explicitement. Le cache est vidé avant chaque exécution.
 
 | Stratégie | Plan observé | Exécution 1 | Exécution 2 | Exécution 3 | Temps moyen |
 |---|---|---:|---:|---:|---:|
-| Jointure classique | [À REMPLIR] | | | | |
-| Broadcast Join | [À REMPLIR] | | | | |
+| Jointure classique | SortMergeJoin | 19,99 s | 15,00 s | 14,18 s | 16,39 s |
+| Broadcast Join | BroadcastHashJoin | 4,25 s | 6,07 s | 3,45 s | 4,59 s |
 
-**Interprétation :** [À REMPLIR après la mesure]
+**Interprétation :** le plan de la jointure classique contient `SortMergeJoin`, avec un `Exchange` (shuffle) et un `Sort` sur chacune des deux tables. Le plan Broadcast contient `BroadcastHashJoin` : les 59 429 lignes de métadonnées sont envoyées à tous les exécuteurs, ce qui évite de redistribuer et de trier les 99 988 avis. Dans cette expérience, le Broadcast est environ 3,6 fois plus rapide (4,59 s contre 16,39 s en moyenne). La comparaison n'est toutefois pas parfaitement isolée : l'exécution adaptative (AQE) était désactivée pour la jointure classique et activée pour le Broadcast, et une partie de l'écart peut venir de ce réglage.
 
 ### Limites de l'expérimentation
 
 Les mesures peuvent varier selon les ressources disponibles, l'état du cache, les optimisations de Spark et l'environnement Google Colab. Les résultats ne doivent pas être considérés comme universels.
 
-**Conclusion :** dans le contexte testé, le format Parquet est plus rapide que JSON, la mise en cache accélère les calculs répétés, et deux partitions donnent un meilleur temps moyen que quatre sur cette opération. Ces conclusions restent limitées à un échantillon de 99 988 avis et à l'environnement Colab utilisé.
+**Conclusion :** dans le contexte testé, le format Parquet est plus rapide que JSON, la mise en cache accélère les calculs répétés, et deux partitions donnent un meilleur temps moyen que quatre sur cette opération. Le Broadcast Join est nettement plus rapide que la jointure SortMergeJoin lorsque la table de métadonnées est petite par rapport à celle des avis. Ces conclusions restent limitées à un échantillon de 99 988 avis et à l'environnement Colab utilisé.
 
 ## Task 9 — Analyse spécialisée : Customer Satisfaction Intelligence
 
@@ -522,8 +548,9 @@ Le volume d'avis doit être pris en compte avant toute décision, car les indica
 
 - L'étude utilise les 100 000 premiers avis du fichier source (échantillon non aléatoire) et non l'intégralité du dataset Amazon Reviews 2023.
 - L'analyse porte uniquement sur la catégorie Electronics.
-- Certains produits disposent de très peu d'avis.
-- Les périodes temporelles disponibles varient selon les produits.
+- Certains produits disposent de très peu d'avis (de nombreux produits n'en ont qu'un seul).
+- Les périodes temporelles disponibles varient selon les produits, et le dernier mois (mars 2023) est incomplet.
+- 1 544 avis ont une catégorie principale manquante (`NULL`) dans les métadonnées.
 - Les seuils choisis (20 avis par produit, 20 avis par mois, 5 et 10 avis par période) influencent les résultats.
 - Les votes utiles ne constituent pas une mesure objective de la qualité d'un commentaire.
 - Les temps d'exécution dépendent des ressources de Google Colab et de l'état du cache.
@@ -556,7 +583,7 @@ Les fichiers de données brutes et préparées ne sont pas déposés sur GitHub.
 | Membre | Responsabilités | Commits | Contribution précise |
 |---|---|---:|---|
 | DJOUAHRA Madjda | Tasks 1–3 : chargement, qualité, filtrage et agrégations | [À REMPLIR] | [À REMPLIR] |
-| NECHAF Nossieba | Tasks 6–7 : visualisations et fonctions de fenêtre | [À REMPLIR] | [À REMPLIR] |
+| NECHAF Nosseiba | Tasks 6–7 : visualisations et fonctions de fenêtre | [À REMPLIR] | [À REMPLIR] |
 | BACHIR Hafsa Lina | Tasks 4–5 : jointures et Spark SQL | [À REMPLIR] | [À REMPLIR] |
 | DEJJAZ Arwa | Tasks 8–9 : performances et analyse spécialisée | [À REMPLIR] | [À REMPLIR] |
 
