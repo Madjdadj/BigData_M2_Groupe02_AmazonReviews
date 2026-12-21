@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Autoriser les logs et résultats du projet
+!output/logs/*.txt
+!output/logs/*.log
+!output/screenshots/*.png
