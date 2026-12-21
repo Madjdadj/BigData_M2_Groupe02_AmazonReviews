@@ -457,13 +457,22 @@ Le dépôt doit contenir le notebook et les fichiers réellement déposés sur G
 
 ```text
 BigData_M2_Groupe02_AmazonReviews/
+│
 ├── README.md
 ├── .gitignore
-├── Amazon_Reviews_Group2.ipynb
+│
+├── notebooks/
+│   └── Amazon_Reviews_Group2.ipynb
+│
+├── src/
+│   └── analysis.py
+│
 └── output/
-    └── figures/
-        ├── graphique_task6_1.png
-        └── graphique_task6_2.png
+    ├── figures/
+    │   ├── g1.png
+    │   └── g2.png
+    ├── logs/
+    └── screenshots/
 ```
 
 Les noms et chemins doivent être adaptés à l'organisation réelle du dépôt GitHub.
