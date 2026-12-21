@@ -16,7 +16,7 @@ import os
 from pyspark.sql import SparkSession, Window
 from pyspark.sql.functions import (
     col, count, avg, round, when, percentile_approx,
-    from_unixtime, to_date, lag, rank,
+    from_unixtime, to_date, date_format, year, lag, rank,
 )
 
 # ---------------------------------------------------------------
@@ -94,12 +94,14 @@ def task3_aggregations(reviews_clean):
 def task4_join(reviews_clean, meta_path):
     metadata = spark.read.json(meta_path).select(
         "parent_asin",
-        "product_title",
+        "title",              # nom réel dans le JSON nettoyé
         "price",
         "average_rating",
         "rating_number",
         "main_category",
     )
+    # Renommer pour rester cohérent avec le README
+    metadata = metadata.withColumnRenamed("title", "product_title")
     enriched = reviews_clean.join(metadata, on="parent_asin", how="inner")
     print("Lignes après jointure INNER :", enriched.count())
     return enriched
@@ -128,7 +130,7 @@ def task5_sql(enriched):
 def task6_temporal(reviews_clean):
     monthly = (
         reviews_clean
-        .withColumn("year_month", col("review_date").substr(1, 7))
+        .withColumn("year_month", date_format(col("review_date"), "yyyy-MM"))
         .groupBy("year_month")
         .agg(
             count("*").alias("nb_avis"),
@@ -162,7 +164,7 @@ def task7_windows(reviews_clean):
     # Variation mensuelle (lag) et moyenne mobile sur 3 périodes
     monthly = (
         reviews_clean
-        .withColumn("year_month", col("review_date").substr(1, 7))
+        .withColumn("year_month", date_format(col("review_date"), "yyyy-MM"))
         .groupBy("year_month")
         .agg(
             count("*").alias("nb_avis"),
@@ -194,7 +196,7 @@ def task7_windows(reviews_clean):
 def task9_satisfaction(reviews_clean):
     annual = (
         reviews_clean
-        .withColumn("annee", col("review_date").substr(1, 4))
+        .withColumn("annee", year(col("review_date")))
         .groupBy("parent_asin", "annee")
         .agg(
             count("*").alias("nb_avis"),
