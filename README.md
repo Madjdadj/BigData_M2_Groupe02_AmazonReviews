@@ -1,5 +1,4 @@
-# amazon-reviews-group-3
-# Amazon Reviews Analytics — Group 3
+# Amazon Reviews Analytics — Groupe 3
 
 ## Projet Big Data avec PySpark
 
@@ -7,12 +6,21 @@
 
 | Information | Description |
 |---|---|
-| Groupe | G3,DJOUAHRA MADJDA , BACHIR HAFSA LINA, NECHAF NOSSIEBA , DEJJAZ ARWA | 
+| Groupe | G3 |
 | Sujet | Amazon Reviews |
 | Domaine | Customer Satisfaction Intelligence |
 | Catégorie étudiée | Electronics |
 | Environnement | Google Colab |
 | Technologies | Python, Apache Spark, PySpark, Spark SQL, Pandas, Matplotlib |
+
+### Membres du groupe
+
+| N° | Nom et prénom |
+|---|---|
+| 1 | DJOUAHRA Madjda |
+| 2 | NECHAF Nossieba |
+| 3 | BACHIR Hafsa Lina |
+| 4 | DEJJAZ Arwa |
 
 ---
 
@@ -39,8 +47,10 @@ Le projet comprend neuf tâches :
 **Source :** [Amazon Reviews 2023 Dataset](https://amazon-reviews-2023.github.io/)
 
 **Fichiers utilisés :**
-- `Electronics.jsonl` : avis des clients.
-- `meta_Electronics.jsonl` : métadonnées des produits.
+- `Electronics_sample.jsonl` : 100 000 premiers avis de la catégorie Electronics.
+- `meta_Electronics_sample.jsonl` : métadonnées des produits présents dans l'échantillon.
+
+Les fichiers sources proviennent de Hugging Face (`McAuley-Lab/Amazon-Reviews-2023`).
 
 Les données sont au format JSONL et contiennent notamment les identifiants des produits, les notes, les commentaires, les dates, les votes utiles et les informations descriptives des produits.
 
@@ -49,6 +59,9 @@ Les données sont au format JSONL et contiennent notamment les identifiants des 
 | Indicateur | Résultat |
 |---|---:|
 | Catégorie | Electronics |
+| Date de téléchargement | [À REMPLIR] |
+| Taille de `Electronics_sample.jsonl` (partie utilisée) | [À REMPLIR] Mo |
+| Taille de `meta_Electronics_sample.jsonl` (partie utilisée) | [À REMPLIR] Mo |
 | Avis téléchargés initialement | 100 000 |
 | Avis après nettoyage | 99 988 |
 | Doublons supprimés | 12 |
@@ -58,10 +71,9 @@ Les données sont au format JSONL et contiennent notamment les identifiants des 
 | Dernière date d'avis | 2023-03-18 |
 
 Un échantillon de 100 000 avis a été extrait afin de disposer d'un périmètre adapté aux ressources de Google Colab et de réaliser les expérimentations de traitement distribué.
+Cet échantillon correspond aux 100 000 premiers avis du fichier source. Il n'est pas tiré au hasard et peut donc ne pas être représentatif de l'ensemble de la catégorie.
 
 Les métadonnées ont été récupérées en parcourant le fichier source et en conservant les produits correspondant aux identifiants présents dans l'échantillon d'avis.
-
-**Informations à compléter :** date exacte du téléchargement et taille des fichiers utilisés.
 
 # 3. Environnement technique
 
@@ -78,6 +90,7 @@ L'environnement relevé dans le notebook est le suivant :
 | PyArrow | 23.0.1 |
 | Système | Linux |
 | Processeurs disponibles | 2 |
+| RAM | [À REMPLIR] Go |
 | Environnement | Google Colab |
 
 # 4. Résumé exécutif
@@ -90,12 +103,11 @@ L'étude porte sur 99 988 avis clients de la catégorie Electronics, après supp
 
 ## Task 1 — Chargement, exploration et qualité des données
 
-Les données ont été téléchargées depuis le dataset Amazon Reviews 2023 et chargées avec PySpark à l'aide d'un schéma explicite.
+Les données ont été téléchargées depuis le dataset Amazon Reviews 2023 et chargées avec PySpark (schéma inféré automatiquement, puis vérifié avec `printSchema()`).
 
 Les opérations réalisées :
 
 - Lecture du fichier JSONL.
-- Définition du schéma des colonnes.
 - Affichage du nombre de lignes et de colonnes.
 - Vérification des types de données.
 - Détection des valeurs nulles.
@@ -166,25 +178,9 @@ Le produit B075X8471B est le plus commenté dans l'échantillon, avec 326 avis.
 
 ## Task 3 — Agrégations multidimensionnelles
 
-Les agrégations ont été réalisées avec les fonctions PySpark suivantes :
+Les agrégations ont été réalisées avec les fonctions PySpark suivantes : `groupBy()`, `agg()`, `count()`, `avg()`, `sum()`, `when()` et `percentile_approx()`.
 
-- `groupBy()`
-- `agg()`
-- `count()`
-- `avg()`
-- `sum()`
-- `when()`
-- `percentile_approx()`
-
-Les indicateurs calculés comprennent :
-
-- Le nombre d'avis par produit.
-- La note moyenne.
-- La médiane.
-- Les quartiles Q1 et Q3.
-- Le pourcentage d'avis positifs.
-- Le pourcentage d'avis négatifs.
-- Le pourcentage d'avis neutres.
+Les indicateurs calculés comprennent : le nombre d'avis par produit, la note moyenne, la médiane, les quartiles Q1 et Q3, et les pourcentages d'avis positifs, négatifs et neutres.
 
 ### Résultats globaux
 
@@ -207,7 +203,7 @@ Les pourcentages sont calculés en divisant le nombre d'avis de chaque catégori
 
 ### Produits les mieux évalués
 
-Les produits sont également comparés en tenant compte d'un seuil minimal de 20 avis.
+Seuil minimal : 20 avis par produit.
 
 | Produit | Nombre d'avis | Note moyenne |
 |---|---:|---:|
@@ -245,22 +241,14 @@ Les opérations réalisées :
 
 ### Résultats
 
-| Indicateur | Résultat |
-|---|---:|
-| Identifiants produits distincts | 59 429 |
-| Métadonnées récupérées | 59 429 |
-| Clés dupliquées | 0 |
-| Avis avant jointure | 99 988 |
-| Avis après jointure INNER | 99 988 |
-| Avis sans métadonnées | 0 |
+| Jointure | Type | Lignes en entrée | Lignes en sortie | Non-appariées |
+|---|---|---:|---:|---:|
+| Avis ↔ métadonnées | INNER | 99 988 | 99 988 | 0 |
+| Avis sans métadonnées | LEFT ANTI | 99 988 | 0 | 0 |
 
-Les métadonnées sélectionnées comprennent notamment :
+Autres contrôles : 59 429 identifiants produits distincts, 59 429 métadonnées récupérées, 0 clé dupliquée dans les métadonnées. La clé `parent_asin` est donc unique côté métadonnées (relation plusieurs-à-un : plusieurs avis pour un produit).
 
-- `product_title`
-- `price`
-- `average_rating`
-- `rating_number`
-- `main_category`
+Les métadonnées sélectionnées comprennent notamment `product_title`, `price`, `average_rating`, `rating_number` et `main_category`.
 
 La jointure INNER n'a entraîné aucune perte d'avis. La jointure LEFT ANTI a permis de vérifier qu'aucun avis ne restait sans correspondance dans les métadonnées sélectionnées.
 
@@ -268,9 +256,7 @@ La jointure INNER n'a entraîné aucune perte d'avis. La jointure LEFT ANTI a pe
 
 ## Task 5 — Spark SQL
 
-Une vue temporaire nommée `amazon_reviews` a été créée à partir du DataFrame enrichi.
-
-Trois requêtes SQL ont été réalisées.
+Une vue temporaire nommée `amazon_reviews` a été créée à partir du DataFrame enrichi. Quatre requêtes SQL ont été réalisées.
 
 ### Requête 1 — Produits les mieux notés
 
@@ -284,27 +270,37 @@ Cette requête calcule le pourcentage d'avis négatifs par produit, en retenant 
 
 Cette requête calcule le nombre d'avis, la note moyenne et les taux positifs et négatifs par catégorie.
 
+### Requête 4 — CTE et sous-requête
+
+Cette requête utilise une CTE (`WITH`) pour calculer les statistiques par produit (au moins 20 avis), puis une sous-requête pour ne garder que les produits dont la note moyenne dépasse la moyenne de l'ensemble des produits retenus.
+
+```sql
+WITH product_stats AS (
+    SELECT parent_asin,
+           COUNT(*) AS nb_reviews,
+           AVG(rating) AS avg_rating
+    FROM amazon_reviews
+    GROUP BY parent_asin
+    HAVING COUNT(*) >= 20
+)
+SELECT parent_asin, nb_reviews, ROUND(avg_rating, 2) AS avg_rating
+FROM product_stats
+WHERE avg_rating > (SELECT AVG(avg_rating) FROM product_stats)
+ORDER BY avg_rating DESC
+LIMIT 10
+```
+
+**Résultat :** [À REMPLIR avec la sortie du notebook]
+
 ### Vérification SQL / DataFrame
 
-La première requête SQL a été comparée à son équivalent DataFrame.
-
-**Résultat :** `Résultats identiques : True`.
-
-Les deux approches produisent donc le même classement des produits.
+La première requête SQL a été comparée à son équivalent DataFrame. **Résultat :** `Résultats identiques : True`. Les deux approches produisent donc le même classement des produits.
 
 **Conclusion :** Spark SQL permet d'exprimer les analyses métier avec une syntaxe déclarative et de vérifier la cohérence des résultats avec l'API DataFrame.
 
-**Point à compléter :** la consigne du professeur demande également au moins une sous-requête ou une CTE. Une requête utilisant explicitement `WITH` ou une sous-requête doit encore être ajoutée pour satisfaire entièrement ce point.
-
 ## Task 6 — Analyse temporelle et visualisations
 
-Les avis ont été regroupés par mois à partir de la colonne `review_date`.
-
-Les indicateurs calculés sont :
-
-- Le nombre d'avis par mois.
-- La note moyenne mensuelle.
-- Le taux d'avis négatifs mensuel.
+Les avis ont été regroupés par mois à partir de la colonne `review_date`. Les indicateurs calculés sont le nombre d'avis par mois, la note moyenne mensuelle et le taux d'avis négatifs mensuel.
 
 ### Résultats
 
@@ -316,11 +312,17 @@ Les indicateurs calculés sont :
 
 ### Graphique 1 — Évolution mensuelle du nombre d'avis et de la note moyenne
 
-Ce graphique permet d'observer l'évolution du volume des avis et de la satisfaction moyenne au cours du temps.
+![Évolution des avis](output/figures/g1.png)
+
+**Interprétation :** [À REMPLIR : 2 à 3 lignes d'après le graphique]
 
 ### Graphique 2 — Évolution mensuelle du taux d'avis négatifs
 
-Le deuxième graphique conserve uniquement les mois ayant au moins 20 avis afin de limiter l'interprétation de taux calculés sur de très faibles volumes.
+![Taux d'avis négatifs](output/figures/g2.png)
+
+Ce graphique conserve uniquement les mois ayant au moins 20 avis afin de limiter l'interprétation de taux calculés sur de très faibles volumes.
+
+**Interprétation :** [À REMPLIR : 2 à 3 lignes d'après le graphique]
 
 Les graphiques sont générés avec Matplotlib.
 
@@ -330,16 +332,13 @@ Les graphiques sont générés avec Matplotlib.
 
 Les fonctions de fenêtre permettent d'effectuer des calculs en conservant le détail des lignes.
 
-Les fonctions utilisées comprennent :
-
-- `rank()` : classement des produits.
-- `lag()` : comparaison avec la période précédente.
-- `avg()` avec `rowsBetween()` : calcul d'une moyenne mobile.
-- `partitionBy()` : classement à l'intérieur de chaque catégorie.
+| Analyse | Fonction(s) utilisée(s) | Résultat principal |
+|---|---|---|
+| Classement global et par catégorie | `rank()`, `partitionBy("main_category")` | Classement des produits ayant au moins 20 avis |
+| Variation entre périodes | `lag()` | Colonne `variation` : différence de note moyenne avec la période précédente |
+| Moyenne mobile | `avg()` avec `rowsBetween(-2, 0)` | Lissage de la note moyenne sur trois périodes observées |
 
 ### 7.1 Classement global des produits
-
-Les produits ayant au moins 20 avis sont classés selon leur note moyenne.
 
 | Rang | Produit | Nombre d'avis | Note moyenne |
 |---:|---|---:|---:|
@@ -349,17 +348,15 @@ Les produits ayant au moins 20 avis sont classés selon leur note moyenne.
 | 4 | B006GWO5WK | 43 | 4,84 |
 | 4 | B0792K2BK6 | 31 | 4,84 |
 
+Deux produits ont le même rang 4, car `rank()` attribue le même rang aux ex æquo.
+
 ### 7.2 Évolution mensuelle
 
-La fonction `lag()` permet de comparer la note moyenne d'un mois avec celle de la période observée précédente.
-
-Une colonne `variation` représente la différence entre les deux notes moyennes.
+La fonction `lag()` compare la note moyenne d'un mois avec celle de la période observée précédente. La colonne `variation` représente la différence entre les deux notes moyennes.
 
 ### 7.3 Moyenne mobile
 
-Une moyenne mobile sur trois périodes observées a été calculée avec `rowsBetween(-2, 0)`.
-
-Elle permet de lisser les variations des notes moyennes.
+Une moyenne mobile sur trois périodes observées a été calculée avec `rowsBetween(-2, 0)` (la ligne courante et les deux précédentes). Elle lisse les variations des notes moyennes.
 
 ### 7.4 Classement par catégorie
 
@@ -369,7 +366,7 @@ Les produits sont classés par `main_category`, en conservant ceux qui possèden
 
 ## Task 8 — Étude expérimentale des performances
 
-Les expériences ont été réalisées dans Google Colab avec PySpark 4.2.1, sur le même échantillon nettoyé de 99 988 avis.
+Les expériences ont été réalisées dans Google Colab avec PySpark 4.2.1, sur le même échantillon nettoyé de 99 988 avis. Machine : 2 processeurs, [À REMPLIR] Go de RAM, Java 21.0.13.1, Python 3.13.18.
 
 ### 8.1 Comparaison JSON et Parquet
 
@@ -380,9 +377,7 @@ Trois exécutions ont été réalisées pour chaque format.
 | JSON | 4,02 s | 2,07 s | 1,42 s | 2,50 s |
 | Parquet | 1,02 s | 0,35 s | 0,31 s | 0,56 s |
 
-Les deux formats contiennent les mêmes 99 988 lignes.
-
-Dans cette expérimentation, Parquet présente un temps moyen inférieur à JSON.
+Les deux formats contiennent les mêmes 99 988 lignes. Dans cette expérimentation, Parquet présente un temps moyen inférieur à JSON.
 
 ### 8.2 Comparaison du partitionnement
 
@@ -408,9 +403,7 @@ La deuxième exécution est plus rapide après la mise en cache. Cette mesure co
 
 ### 8.4 Analyse du plan d'exécution
 
-La méthode `explain("formatted")` a été utilisée pour analyser le plan physique.
-
-Les opérateurs observés comprennent :
+La méthode `explain("formatted")` a été utilisée pour analyser le plan physique. Les opérateurs observés comprennent :
 
 - `Scan JSON` : lecture des données.
 - `Filter` : filtrage des lignes.
@@ -418,28 +411,33 @@ Les opérateurs observés comprennent :
 - `Exchange` : échange de données entre partitions (shuffle).
 - `AdaptiveSparkPlan` : optimisation adaptative de Spark.
 
+Les captures sont dans `output/screenshots/` et les sorties complètes dans `output/logs/`.
+
 ### 8.5 Comparaison des stratégies de jointure
 
-Une première comparaison a donné :
+Une première comparaison, avec les réglages par défaut, a donné :
 
 | Stratégie annoncée | Nombre de lignes | Temps |
 |---|---:|---:|
 | Jointure classique | 99 988 | 4,54 s |
 | Broadcast Join | 99 988 | 4,91 s |
 
-L'inspection des deux plans physiques a cependant montré que Spark utilisait `BroadcastHashJoin` dans les deux cas.
+L'inspection des plans physiques a montré que Spark utilisait `BroadcastHashJoin` dans les deux cas : cette première mesure ne compare donc pas réellement une jointure classique à une jointure Broadcast.
 
-Cette expérience ne permet donc pas de comparer réellement une jointure classique à une jointure Broadcast.
+Nouvelle mesure avec `spark.sql.autoBroadcastJoinThreshold = -1` pour la jointure classique (plan attendu : `SortMergeJoin`) et `broadcast()` explicite pour l'autre :
 
-Une nouvelle mesure avec le Broadcast automatique désactivé pour la jointure classique est nécessaire pour valider cette comparaison.
+| Stratégie | Plan observé | Exécution 1 | Exécution 2 | Exécution 3 | Temps moyen |
+|---|---|---:|---:|---:|---:|
+| Jointure classique | [À REMPLIR] | | | | |
+| Broadcast Join | [À REMPLIR] | | | | |
+
+**Interprétation :** [À REMPLIR après la mesure]
 
 ### Limites de l'expérimentation
 
-Les mesures peuvent varier selon les ressources disponibles, l'état du cache, les optimisations de Spark et l'environnement Google Colab.
+Les mesures peuvent varier selon les ressources disponibles, l'état du cache, les optimisations de Spark et l'environnement Google Colab. Les résultats ne doivent pas être considérés comme universels.
 
-Les résultats ne doivent pas être considérés comme universels.
-
-**Conclusion :** les expériences montrent notamment l'intérêt de Parquet et du cache dans le contexte testé, mais certaines comparaisons doivent être complétées pour respecter entièrement le protocole expérimental demandé.
+**Conclusion :** dans le contexte testé, le format Parquet est plus rapide que JSON, la mise en cache accélère les calculs répétés, et deux partitions donnent un meilleur temps moyen que quatre sur cette opération. Ces conclusions restent limitées à un échantillon de 99 988 avis et à l'environnement Colab utilisé.
 
 ## Task 9 — Analyse spécialisée : Customer Satisfaction Intelligence
 
@@ -447,16 +445,7 @@ L'objectif est de repérer les produits dont la satisfaction se dégrade dans le
 
 ### 9.1 Évolution annuelle de la satisfaction par produit
 
-Les avis ont été regroupés par produit et par année.
-
-Les indicateurs calculés sont :
-
-- Nombre d'avis.
-- Note moyenne annuelle.
-- Nombre d'avis négatifs.
-- Taux d'avis négatifs.
-- Total des votes utiles.
-- Moyenne des votes utiles.
+Les avis ont été regroupés par produit et par année. Les indicateurs calculés sont le nombre d'avis, la note moyenne annuelle, le nombre et le taux d'avis négatifs, le total et la moyenne des votes utiles.
 
 Un seuil minimal de 5 avis par produit et par année a été utilisé pour l'analyse exploratoire.
 
@@ -464,14 +453,9 @@ Un seuil minimal de 5 avis par produit et par année a été utilisé pour l'ana
 
 La fonction `lag()` permet de comparer les indicateurs d'une période avec ceux de la période observée précédente.
 
-Une période est considérée comme une dégradation lorsque :
-
-- La note moyenne diminue.
-- Le taux d'avis négatifs augmente.
+Une période est considérée comme une dégradation lorsque la note moyenne diminue et que le taux d'avis négatifs augmente.
 
 Avec au moins 10 avis dans chacune des deux périodes comparées, 68 périodes de dégradation ont été détectées.
-
-Exemples :
 
 | Produit | Période | Note précédente | Note actuelle | Taux négatif précédent | Taux négatif actuel |
 |---|---|---:|---:|---:|---:|
@@ -485,19 +469,9 @@ Ces résultats représentent des transitions entre périodes observées et ne pr
 
 ### 9.3 Détection des dégradations persistantes
 
-Une analyse complémentaire a recherché les produits présentant au moins deux transitions annuelles consécutives de dégradation.
+Une analyse complémentaire a recherché les produits présentant au moins deux transitions annuelles consécutives de dégradation. Le notebook indique **5 produits distincts** répondant à ce critère : B00OQVZDJM, B075X8471B, B07KTYJ769, B07S764D9V et B08XPWDSWW.
 
-Le résultat du notebook indique **5 produits distincts** répondant à ce critère.
-
-Les produits concernés sont :
-
-- B00OQVZDJM
-- B075X8471B
-- B07KTYJ769
-- B07S764D9V
-- B08XPWDSWW
-
-Le produit B075X8471B présente notamment deux transitions successives :
+Le produit B075X8471B présente deux transitions successives :
 
 | Période | Note précédente | Note actuelle | Taux négatif précédent | Taux négatif actuel |
 |---|---:|---:|---:|---:|
@@ -508,13 +482,7 @@ Cette évolution constitue un signal de dégradation sur plusieurs périodes obs
 
 ### 9.4 Influence du volume d'avis
 
-Les produits ont été répartis en trois catégories selon leur nombre total d'avis :
-
-- Faible : moins de 5 avis.
-- Moyen : de 5 à 19 avis.
-- Élevé : au moins 20 avis.
-
-Résultats :
+Les produits ont été répartis en trois catégories selon leur nombre total d'avis : faible (moins de 5), moyen (de 5 à 19) et élevé (au moins 20).
 
 | Catégorie | Nombre de produits | Moyenne d'avis | Note moyenne | Taux négatif moyen |
 |---|---:|---:|---:|---:|
@@ -522,15 +490,11 @@ Résultats :
 | Moyen | 2 229 | 7,78 | 4,30 | 11,83 % |
 | Élevé | 205 | 42,20 | 4,33 | 11,76 % |
 
-Les produits ayant un volume élevé d'avis présentent une note moyenne légèrement supérieure et un taux négatif moyen légèrement inférieur.
-
-Les indicateurs calculés sur un faible volume d'avis sont plus sensibles aux variations individuelles.
+Les produits ayant un volume élevé d'avis présentent une note moyenne légèrement supérieure et un taux négatif moyen légèrement inférieur. Les indicateurs calculés sur un faible volume d'avis sont plus sensibles aux variations individuelles.
 
 Les moyennes présentées donnent le même poids à chaque produit et ne sont pas pondérées par le nombre d'avis.
 
 ### 9.5 Influence des votes utiles
-
-Les avis ont été regroupés selon leur nombre de votes utiles.
 
 | Catégorie | Nombre d'avis | Note moyenne | Taux d'avis négatifs | Moyenne des votes utiles |
 |---|---:|---:|---:|---:|
@@ -550,32 +514,25 @@ Les produits présentant une dégradation sur plusieurs périodes méritent une 
 
 Le volume d'avis doit être pris en compte avant toute décision, car les indicateurs calculés sur un faible nombre d'observations peuvent varier fortement.
 
-Les votes utiles constituent un indicateur complémentaire pour identifier les avis qui attirent l'attention des autres utilisateurs.
-
-Cette démarche peut aider une plateforme de commerce électronique à surveiller la satisfaction client, à détecter les produits nécessitant une investigation et à orienter ses actions d'amélioration.
-
 **Limites :** l'étude est limitée à un échantillon de 100 000 avis de la catégorie Electronics. Les périodes comparées ne sont pas disponibles pour tous les produits. Les associations entre votes utiles et notes ne démontrent pas de causalité.
 
 ---
 
 # 6. Limites générales du projet
 
-Les principales limites sont les suivantes :
-
-- L'étude utilise un échantillon de 100 000 avis et non l'intégralité du dataset Amazon Reviews 2023.
+- L'étude utilise les 100 000 premiers avis du fichier source (échantillon non aléatoire) et non l'intégralité du dataset Amazon Reviews 2023.
 - L'analyse porte uniquement sur la catégorie Electronics.
 - Certains produits disposent de très peu d'avis.
 - Les périodes temporelles disponibles varient selon les produits.
+- Les seuils choisis (20 avis par produit, 20 avis par mois, 5 et 10 avis par période) influencent les résultats.
 - Les votes utiles ne constituent pas une mesure objective de la qualité d'un commentaire.
 - Les temps d'exécution dépendent des ressources de Google Colab et de l'état du cache.
-- Certaines comparaisons de performance nécessitent des expérimentations supplémentaires.
+- Les données ne permettent pas de conclure sur les causes réelles de l'insatisfaction.
 
 # 7. Organisation du dépôt GitHub
 
-La structure prévue du dépôt est la suivante :
-
 ```text
-amazon-reviews-group-3/
+BigData_M2_Groupe03_AmazonReviews/
 │
 ├── README.md
 ├── .gitignore
@@ -592,22 +549,16 @@ amazon-reviews-group-3/
     └── logs/
 ```
 
-Les fichiers de données brutes et préparées ne doivent pas être déposés sur GitHub.
-
-Les fichiers JSONL, Parquet et les données volumineuses sont conservés localement ou dans Google Colab.
+Les fichiers de données brutes et préparées ne sont pas déposés sur GitHub. Les fichiers JSONL, Parquet et les données volumineuses sont conservés dans Google Colab.
 
 # 8. Contributions individuelles
 
-À compléter avec les noms et les contributions réelles des membres du groupe.
-
-| Membre | Responsabilités |
-|---|---|
-| Membre A | Tasks 1–3 : chargement, qualité, filtrage et agrégations |
-| Membre B | Tasks 4–5 : jointures et Spark SQL |
-| Membre C | Tasks 6–7 : visualisations et fonctions de fenêtre |
-| Membre D | Task 8 et contribution au Task 9 |
-
-La répartition doit refléter le travail réellement effectué par chaque membre.
+| Membre | Responsabilités | Commits | Contribution précise |
+|---|---|---:|---|
+| DJOUAHRA Madjda | Tasks 1–3 : chargement, qualité, filtrage et agrégations | [À REMPLIR] | [À REMPLIR] |
+| NECHAF Nossieba | Tasks 6–7 : visualisations et fonctions de fenêtre | [À REMPLIR] | [À REMPLIR] |
+| BACHIR Hafsa Lina | Tasks 4–5 : jointures et Spark SQL | [À REMPLIR] | [À REMPLIR] |
+| DEJJAZ Arwa | Tasks 8–9 : performances et analyse spécialisée | [À REMPLIR] | [À REMPLIR] |
 
 # 9. Installation et exécution
 
@@ -629,9 +580,7 @@ Ouvrir le notebook :
 notebooks/Amazon_Reviews_Group3.ipynb
 ```
 
-Les chemins des fichiers de données doivent être adaptés à l'environnement d'exécution.
-
-Les fichiers de données ne sont pas inclus dans le dépôt GitHub.
+Les chemins des fichiers de données doivent être adaptés à l'environnement d'exécution. Les fichiers de données ne sont pas inclus dans le dépôt GitHub.
 
 # 10. Conclusion générale
 
@@ -642,11 +591,5 @@ Les neuf tâches ont couvert le chargement, le nettoyage, le filtrage, les agré
 Les résultats montrent une satisfaction globalement élevée dans l'échantillon étudié, tout en révélant certains produits présentant des signes d'insatisfaction et des dégradations sur plusieurs périodes.
 
 L'analyse du volume d'avis et des votes utiles souligne l'importance du contexte avant d'interpréter les indicateurs.
-## Visualisations
 
-### Graphique 1 — Évolution mensuelle des avis
-![Évolution des avis](output/figures/g1.png)
-
-### Graphique 2 — Taux d'avis négatifs
-![Taux d'avis négatifs](output/figures/g2.png)
 Ce travail constitue une démarche d'aide à la décision pour surveiller la satisfaction client et identifier les produits nécessitant une investigation complémentaire.
