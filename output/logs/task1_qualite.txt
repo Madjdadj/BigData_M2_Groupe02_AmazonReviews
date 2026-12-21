@@ -1,0 +1,18 @@
+TASK 1 — Chargement, exploration et qualité des données
+=======================================================
+
+Nombre de lignes initiales      : 100 000
+Nombre de colonnes              : 10
+Valeurs nulles détectées        : 0
+Doublons exacts                 : 12
+Lignes après nettoyage          : 99 988
+Titres vides                    : 0
+Commentaires vides / espaces    : 21
+Notes hors intervalle [1,5]     : 0
+Identifiants manquants          : 0
+
+Dates :
+  date_min = 2000-10-07
+  date_max = 2023-03-18
+
+Export Parquet : /content/reviews_clean.parquet (99 988 lignes)
