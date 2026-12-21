@@ -1,0 +1,25 @@
+TASK 8.4 — Plans physiques observés (explain("formatted"))
+==========================================================
+
+Opérateurs observés :
+  - Scan JSON          : lecture des données
+  - Filter             : filtrage des lignes
+  - HashAggregate      : agrégation
+  - Exchange           : échange de données entre partitions (shuffle)
+  - Sort               : tri (présent dans SortMergeJoin)
+  - AdaptiveSparkPlan  : optimisation adaptative de Spark
+
+Jointure classique (AQE désactivée, autoBroadcastJoinThreshold = -1) :
+  SortMergeJoin
+    +- Exchange (hashpartitioning)
+    |    +- Scan JSON (reviews)
+    +- Exchange (hashpartitioning)
+         +- Scan JSON (metadata)
+  -> shuffle + tri des deux tables
+
+Broadcast Join (broadcast() explicite) :
+  BroadcastHashJoin
+    +- Scan JSON (reviews)
+    +- BroadcastExchange
+         +- Scan JSON (metadata, 59 429 lignes)
+  -> métadonnées envoyées à tous les exécuteurs, pas de shuffle des avis
