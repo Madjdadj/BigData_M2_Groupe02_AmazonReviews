@@ -1,0 +1,25 @@
+TASK 8 — Étude expérimentale des performances
+=============================================
+
+Environnement : PySpark 4.2.1, Java 21.0.13.1, Python 3.13.18,
+                2 CPU, 12 Go RAM, Google Colab
+
+8.1 JSON vs Parquet (99 988 lignes)
+  JSON    : 4.02 s | 2.07 s | 1.42 s  -> moyenne 2.50 s
+  Parquet : 1.02 s | 0.35 s | 0.31 s  -> moyenne 0.56 s
+
+8.2 Nombre de partitions (agrégation par note)
+  2 partitions : 2.06 s | 2.43 s | 2.25 s -> moyenne 2.25 s
+  4 partitions : 2.38 s | 3.78 s | 2.24 s -> moyenne 2.80 s
+
+8.3 Cache
+  Premier calcul  : 13.60 s
+  Deuxième calcul :  1.99 s
+
+8.5 Stratégies de jointure
+  Jointure classique (SortMergeJoin) :
+    19.99 s | 15.00 s | 14.18 s -> moyenne 16.39 s
+  Broadcast Join (BroadcastHashJoin) :
+     4.25 s |  6.07 s |  3.45 s -> moyenne  4.59 s
+
+  Ratio Broadcast / SortMergeJoin : ~3.6x plus rapide
