@@ -314,7 +314,7 @@ Les avis ont été regroupés par mois à partir de la colonne `review_date`. Le
 
 ![Évolution des avis](output/figures/g1.png)
 
-**Interprétation :** [À REMPLIR : 2 à 3 lignes d'après le graphique]
+**Interprétation :****Interprétation :** le volume d'avis reste très faible (moins de 50 avis par mois) jusqu'en 2010, puis augmente fortement à partir de 2012 pour dépasser 1 000 avis par mois à partir de 2019. Le pic mensuel est observé vers début 2020 (environ 1 750 avis). Le nombre d'avis baisse ensuite par moments, puis remonte, et le dernier point (mars 2023) est nettement plus bas, car le mois est incomplet (les données s'arrêtent le 18 mars 2023). La note moyenne est très instable avant 2010, avec des valeurs allant d'environ 2,3 à 5, car elle est calculée sur très peu d'avis. Elle se stabilise ensuite autour de 4,2 à 4,5 à mesure que le volume augmente.
 
 ### Graphique 2 — Évolution mensuelle du taux d'avis négatifs
 
@@ -322,7 +322,7 @@ Les avis ont été regroupés par mois à partir de la colonne `review_date`. Le
 
 Ce graphique conserve uniquement les mois ayant au moins 20 avis afin de limiter l'interprétation de taux calculés sur de très faibles volumes.
 
-**Interprétation :** [À REMPLIR : 2 à 3 lignes d'après le graphique]
+**Interprétation :** **Interprétation :** avant 2012, le taux d'avis négatifs varie fortement d'un mois à l'autre (de moins de 5 % à environ 28 %), car les mois retenus comptent encore peu d'avis. À partir de 2012, il se stabilise entre 9 % et 16 % environ, autour de 12 %, ce qui est proche du taux global de 12,31 %. On observe une légère hausse entre 2020 et 2022 (autour de 12 % à 15 %), sans rupture marquée. Aucune dégradation brutale de la satisfaction globale n'apparaît au niveau mensuel : les dégradations repérées en Task 9 concernent des produits précis, pas l'ensemble de l'échantillon.
 
 Les graphiques sont générés avec Matplotlib.
 
