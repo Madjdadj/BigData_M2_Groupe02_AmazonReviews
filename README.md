@@ -565,7 +565,7 @@ BigData_M2_Groupe03_AmazonReviews/
 ├── .gitignore
 │
 ├── notebooks/
-│   └── Amazon_Reviews_Group3.ipynb
+│   └── Amazon_Reviews_Group2.ipynb
 │
 ├── src/
 │   └── analysis.py
@@ -604,7 +604,7 @@ jupyter notebook
 Ouvrir le notebook :
 
 ```text
-notebooks/Amazon_Reviews_Group3.ipynb
+notebooks/Amazon_Reviews_Group2.ipynb
 ```
 
 Les chemins des fichiers de données doivent être adaptés à l'environnement d'exécution. Les fichiers de données ne sont pas inclus dans le dépôt GitHub.
